@@ -11,6 +11,7 @@ import {
   CircleHelp,
   CreditCard,
   LogOut,
+  MessageCircle,
   Ruler,
   Shield,
   Smartphone,
@@ -18,23 +19,26 @@ import {
   Wallet,
   type LucideIcon,
 } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { useAppState } from '@/state/AppState';
 import { flowConfig } from '@/cancellation-flow/flow.config';
+import { coachingConfig } from '@/coaching/coaching.config';
 import { addDays } from '@/utils/format';
 
 interface Row {
   label: string;
   icon: LucideIcon;
   to?: string;
+  onClick?: () => void;
 }
 
 export function Account() {
-  const { persona, subscription } = useAppState();
-  const memberSince = addDays(new Date(), -persona.tenureMonths * 30).toLocaleDateString('en-US', {
+  const { member, subscription, signOut } = useAppState();
+  const navigate = useNavigate();
+  const memberSince = addDays(new Date(), -member.tenureMonths * 30).toLocaleDateString('en-US', {
     month: 'long',
     year: 'numeric',
   });
@@ -48,6 +52,8 @@ export function Account() {
         { label: 'Connected devices', icon: Smartphone },
         { label: flowConfig.settingsEntryLabel, icon: Wallet, to: '/account/subscription' },
         { label: 'Payment methods', icon: CreditCard },
+        // Vertical 3: the only way to find coaching.
+        { label: coachingConfig.accountEntryLabel, icon: MessageCircle, to: '/account/coaching' },
       ],
     },
     {
@@ -61,7 +67,15 @@ export function Account() {
       title: 'Support',
       rows: [
         { label: 'Help centre', icon: CircleHelp },
-        { label: 'Log out', icon: LogOut },
+        {
+          label: 'Log out',
+          icon: LogOut,
+          // Logging out starts the app again as a brand-new user (onboarding).
+          onClick: () => {
+            signOut();
+            navigate('/welcome');
+          },
+        },
       ],
     },
   ];
@@ -70,15 +84,15 @@ export function Account() {
     <div className="mx-auto max-w-xl">
       <div className="mb-6 flex items-center gap-4">
         <span className="flex size-16 items-center justify-center rounded-full bg-brand font-display text-2xl font-semibold text-brand-foreground">
-          {persona.name[0]}
+          {member.name[0]}
         </span>
         <div>
-          <h1 className="text-2xl font-semibold">{persona.name}</h1>
+          <h1 className="text-2xl font-semibold">{member.name}</h1>
           <p className="text-sm text-muted-foreground">
-            {persona.city}, {persona.stateCode} · Member since {memberSince}
+            {member.city}, {member.stateCode} · Member since {memberSince}
           </p>
           <Badge className="mt-2 bg-brand-soft text-brand">
-            {persona.plan.name}
+            {member.plan.name}
             {subscription.status !== 'active' && ` · ${subscription.status}`}
           </Badge>
         </div>
@@ -118,7 +132,7 @@ function SettingsRow({ row }: { row: Row }) {
       {inner}
     </Link>
   ) : (
-    <button className={className} onClick={() => toast(`"${row.label}" isn't part of this prototype`)}>
+    <button className={className} onClick={row.onClick ?? (() => toast(`"${row.label}" isn't part of this prototype`))}>
       {inner}
     </button>
   );

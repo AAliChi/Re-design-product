@@ -15,9 +15,10 @@ import type { StepProps } from '.';
 
 export function DiscountOffer({ goNext }: StepProps) {
   const navigate = useNavigate();
-  const { persona, applyDiscount } = useAppState();
+  const { member, applyDiscount } = useAppState();
   const { percent, months } = flowConfig.discount;
-  const price = persona.plan.monthlyPrice;
+  const { plan } = member;
+  const price = plan.price;
   const discounted = price * (1 - percent / 100);
 
   const claim = () => {
@@ -36,11 +37,11 @@ export function DiscountOffer({ goNext }: StepProps) {
         <h2 className="mt-4 text-3xl font-semibold leading-tight">
           Wait! Stay for {percent}% off
         </h2>
-        <p className="mt-2 text-sm text-white/80">We'd hate to see you go, {persona.name}.</p>
+        <p className="mt-2 text-sm text-white/80">We'd hate to see you go, {member.name}.</p>
         <div className="mt-6 flex items-baseline gap-2">
           <span className="font-display text-5xl font-semibold">{formatPrice(discounted)}</span>
           <span className="text-white/70 line-through">{formatPrice(price)}</span>
-          <span className="text-sm text-white/80">/month</span>
+          <span className="text-sm text-white/80">/{plan.period}</span>
         </div>
         <p className="mt-1 text-sm text-white/80">for your next {months} months</p>
       </section>
@@ -48,7 +49,7 @@ export function DiscountOffer({ goNext }: StepProps) {
       <Card className="gap-3 py-5">
         <CardContent className="space-y-3">
           <p className="text-sm font-semibold">You'll keep everything:</p>
-          {['Unlimited classes', 'Your weekly meal plan', 'Messaging with your coach', 'Your progress & streak'].map((item) => (
+          {['Unlimited classes', 'Your weekly meal plan', ...(member.hasCoaching ? ['Messaging with your coach'] : []), 'Your progress & streak'].map((item) => (
             <div key={item} className="flex items-center gap-3 text-sm">
               <span className="flex size-6 items-center justify-center rounded-full bg-brand-soft text-brand">
                 <Check className="size-3.5" />

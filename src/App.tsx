@@ -10,12 +10,20 @@ import { ScrollToTop } from '@/layout/ScrollToTop';
 import { Today } from '@/screens/Today';
 import { Classes } from '@/screens/Classes';
 import { Meals } from '@/screens/Meals';
-import { Coach } from '@/screens/Coach';
 import { Account } from '@/screens/Account';
 import { ManageSubscription } from '@/cancellation-flow/ManageSubscription';
 import { PauseSubscription } from '@/cancellation-flow/PauseSubscription';
 import { CancelStepPage } from '@/cancellation-flow/CancelStepPage';
 import { OutcomePage } from '@/cancellation-flow/OutcomePage';
+import { OnboardingLayout } from '@/onboarding/OnboardingLayout';
+import { Welcome } from '@/onboarding/Welcome';
+import { SignUpEmail } from '@/onboarding/SignUpEmail';
+import { ChoosePlan } from '@/onboarding/ChoosePlan';
+import { Payment } from '@/onboarding/Payment';
+import { SetupQuiz } from '@/onboarding/SetupQuiz';
+import { ClassPlayer } from '@/engagement/ClassPlayer';
+import { ClassComplete } from '@/engagement/ClassComplete';
+import { CoachingPage } from '@/coaching/CoachingPage';
 
 export default function App() {
   return (
@@ -24,12 +32,25 @@ export default function App() {
       <AppStateProvider>
         <ScrollToTop />
         <Routes>
+          {/* Sign-up and the free trial (Vertical 1). No tabs: the user isn't a member yet. */}
+          <Route path="welcome" element={<OnboardingLayout />}>
+            <Route index element={<Welcome />} />
+            <Route path="email" element={<SignUpEmail />} />
+            <Route path="plan" element={<ChoosePlan />} />
+            <Route path="payment" element={<Payment />} />
+            <Route path="setup/:number" element={<SetupQuiz />} />
+          </Route>
+
           <Route element={<AppShell />}>
             <Route index element={<Today />} />
             <Route path="classes" element={<Classes />} />
+            <Route path="classes/:classId" element={<ClassPlayer />} />
+            <Route path="classes/:classId/done" element={<ClassComplete />} />
             <Route path="meals" element={<Meals />} />
-            <Route path="coach" element={<Coach />} />
             <Route path="account" element={<Account />} />
+            {/* Coaching (Vertical 3): only reachable from Account */}
+            <Route path="account/coaching" element={<CoachingPage />} />
+            <Route path="coach" element={<Navigate to="/account/coaching" replace />} />
 
             {/* The subscription / cancellation flow */}
             <Route path="account/subscription" element={<ManageSubscription />} />

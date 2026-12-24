@@ -8,17 +8,17 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useAppState } from '@/state/AppState';
 import { formatDate } from '@/utils/format';
-import { coach } from '@/data/content';
+import { assignedCoach } from '@/coaching/coaching.config';
 import type { StepProps } from '.';
 
 export function ConfirmCancel({ goNext, keepMembership }: StepProps) {
-  const { persona, nextBillingDate } = useAppState();
+  const { member, nextBillingDate } = useAppState();
 
   const losses = [
-    { icon: Flame, text: `Your ${persona.usage.streakDays}-day streak`, show: persona.usage.streakDays > 0 },
-    { icon: Dumbbell, text: `Progress from ${persona.usage.classesCompleted} completed classes`, show: true },
+    { icon: Flame, text: `Your ${member.usage.streakDays}-day streak`, show: member.usage.streakDays > 0 },
+    { icon: Dumbbell, text: `Progress from ${member.usage.classesCompleted} completed classes`, show: true },
     { icon: Salad, text: 'Your personalised weekly meal plan', show: true },
-    { icon: MessageCircle, text: `Messaging with coach ${coach.name}`, show: true },
+    { icon: MessageCircle, text: `Messaging with coach ${assignedCoach().name}`, show: member.hasCoaching },
   ].filter((l) => l.show);
 
   return (

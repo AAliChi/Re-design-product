@@ -12,7 +12,7 @@ import { SUBSCRIPTION_PATH } from './useCancellationFlow';
 
 export function OutcomePage() {
   const { outcome } = useParams();
-  const { subscription, persona } = useAppState();
+  const { subscription, member } = useAppState();
 
   const content = {
     cancelled: {
@@ -25,7 +25,7 @@ export function OutcomePage() {
       icon: CirclePause,
       tone: 'bg-calm-soft text-calm',
       title: 'Your membership is paused',
-      body: `Enjoy the break, ${persona.name}. We'll resume your membership on ${subscription.pausedUntil ? formatDate(subscription.pausedUntil) : 'the date you chose'}.`,
+      body: `Enjoy the break, ${member.name}. We'll resume your membership on ${subscription.pausedUntil ? formatDate(subscription.pausedUntil) : 'the date you chose'}.`,
     },
     discount: {
       icon: Tag,

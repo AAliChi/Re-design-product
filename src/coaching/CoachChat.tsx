@@ -1,15 +1,22 @@
-/* Messaging with your coach. Messages are not saved — it's a prototype. */
+/*
+ * Messaging with your coach. Only members who pay for the coaching add-on
+ * see this (at /#/account/coaching). Messages are not saved — it's a prototype.
+ */
 import { useEffect, useRef, useState } from 'react';
 import { Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { coach, coachThread, type CoachMessage } from '@/data/content';
+import { coachThread, type CoachMessage } from '@/data/content';
+import { FlowHeader } from '@/components/FlowHeader';
+import { toneClasses } from '@/data/content';
+import { assignedCoach, coachingConfig } from './coaching.config';
 import { useAppState } from '@/state/AppState';
 import { cn } from '@/lib/utils';
 
-export function Coach() {
-  const { persona } = useAppState();
-  const [messages, setMessages] = useState<CoachMessage[]>(() => coachThread(persona.name));
+export function CoachChat() {
+  const coach = assignedCoach();
+  const { member } = useAppState();
+  const [messages, setMessages] = useState<CoachMessage[]>(() => coachThread(member.name));
   const [draft, setDraft] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -32,13 +39,14 @@ export function Coach() {
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col">
+      <FlowHeader title={coachingConfig.accountEntryLabel} backTo="/account" />
       <div className="mb-6 flex items-center gap-4">
-        <span className="flex size-14 items-center justify-center rounded-full bg-rose-soft font-display text-lg font-semibold text-rose">
+        <span className={cn('flex size-14 items-center justify-center rounded-full font-display text-lg font-semibold', toneClasses[coach.tone].soft, toneClasses[coach.tone].text)}>
           {coach.initials}
         </span>
         <div>
           <h1 className="text-2xl font-semibold md:text-3xl">{coach.name}</h1>
-          <p className="text-sm text-muted-foreground">{coach.role} · usually replies within a day</p>
+          <p className="text-sm text-muted-foreground">{coach.specialty} coach · usually replies within a day</p>
         </div>
       </div>
 

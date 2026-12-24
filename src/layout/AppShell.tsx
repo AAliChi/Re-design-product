@@ -2,9 +2,9 @@
  * The frame around every screen.
  *   • Phones / small screens: a top bar and a bottom tab bar
  *   • Tablets / desktops (768px+): a sidebar on the left
- * The bottom tab bar hides during the subscription flow, like most apps.
+ * The bottom tab bar hides during the subscription flow and in the class player, like most apps.
  */
-import { Bell, Dumbbell, House, MessageCircle, Salad, UserRound, type LucideIcon } from 'lucide-react';
+import { Bell, Dumbbell, House, Salad, UserRound, type LucideIcon } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -16,13 +16,13 @@ const NAV: { to: string; label: string; icon: LucideIcon }[] = [
   { to: '/', label: 'Today', icon: House },
   { to: '/classes', label: 'Classes', icon: Dumbbell },
   { to: '/meals', label: 'Meals', icon: Salad },
-  { to: '/coach', label: 'Coach', icon: MessageCircle },
   { to: '/account', label: 'Account', icon: UserRound },
 ];
 
 export function AppShell() {
   const { pathname } = useLocation();
-  const inFlow = pathname.startsWith('/account/subscription');
+  // Hide the tabs during the subscription flow and while a class is open.
+  const inFlow = pathname.startsWith('/account/subscription') || /^\/classes\/.+/.test(pathname);
 
   return (
     <div className="min-h-dvh md:flex">
@@ -46,7 +46,7 @@ export function AppShell() {
 }
 
 function Sidebar() {
-  const { persona } = useAppState();
+  const { member } = useAppState();
   return (
     <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r bg-card/60 px-4 py-6 md:flex">
       <Link to="/" className="px-3">
@@ -72,11 +72,11 @@ function Sidebar() {
       </nav>
       <Link to="/account" className="mt-auto flex items-center gap-3 rounded-xl p-2 hover:bg-muted">
         <span className="flex size-9 items-center justify-center rounded-full bg-brand text-sm font-semibold text-brand-foreground">
-          {persona.name[0]}
+          {member.name[0]}
         </span>
         <span className="text-sm">
-          <span className="block font-medium">{persona.name}</span>
-          <span className="block text-xs text-muted-foreground">{persona.plan.name}</span>
+          <span className="block font-medium">{member.name}</span>
+          <span className="block text-xs text-muted-foreground">{member.plan.name}</span>
         </span>
       </Link>
     </aside>
@@ -84,7 +84,7 @@ function Sidebar() {
 }
 
 function MobileTopBar() {
-  const { persona } = useAppState();
+  const { member } = useAppState();
   return (
     <header className="sticky top-0 z-20 flex items-center justify-between bg-background/90 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2 backdrop-blur md:hidden">
       <Logo />
@@ -97,7 +97,7 @@ function MobileTopBar() {
           aria-label="Account"
           className="flex size-9 items-center justify-center rounded-full bg-brand text-sm font-semibold text-brand-foreground"
         >
-          {persona.name[0]}
+          {member.name[0]}
         </Link>
       </div>
     </header>
@@ -107,7 +107,7 @@ function MobileTopBar() {
 function BottomNav() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
-      <div className="mx-auto grid max-w-lg grid-cols-5">
+      <div className="mx-auto grid max-w-lg grid-cols-4">
         {NAV.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
