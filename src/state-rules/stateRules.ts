@@ -8,12 +8,12 @@
  *
  * That's true of the as-is app: nothing calls this file yet. It's here
  * as a starting point if your team's design treats some locations
- * differently (for example, Marcus in Colorado).
+ * differently (for example, members in Colorado).
  *
  * How you might use it in your redesign:
  *
  *   import { getRulesForState } from '@/state-rules/stateRules';
- *   const rules = getRulesForState(persona.stateCode);
+ *   const rules = getRulesForState(member.stateCode);
  *   if (rules.maxRetentionOffers === 0) { ...skip the discount step... }
  *
  * ⚠️  These values are made-up placeholders for prototyping, not legal

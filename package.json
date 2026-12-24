@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "As-is ThriveWell app for the Re:Design program — redesign the cancellation flow.",
+  "description": "As-is ThriveWell app for the Re:Design program: onboarding, engagement, coaching and cancellation.",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },

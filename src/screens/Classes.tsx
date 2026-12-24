@@ -1,24 +1,19 @@
-/* Browse fitness classes, filtered by category. */
+/*
+ * AS-IS SCREEN: Classes tab
+ * Browse by category. Newest first, and there's no way to filter by length,
+ * so the few short classes are hard to find (Vertical 2).
+ */
 import { useState } from 'react';
-import { Activity, Bike, Dumbbell, Flower2, Play, StretchHorizontal, Zap } from 'lucide-react';
-import { toast } from 'sonner';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Badge } from '@/components/ui/badge';
 import { PageTitle } from '@/components/PageTitle';
-import { classCategories, classes, toneClasses, type ClassCategory } from '@/data/content';
-import { cn } from '@/lib/utils';
-
-const categoryIcon: Record<ClassCategory, typeof Activity> = {
-  Strength: Dumbbell,
-  Yoga: Flower2,
-  HIIT: Zap,
-  Mobility: StretchHorizontal,
-  Cardio: Bike,
-};
+import { ClassCard } from '@/components/ClassCard';
+import { classCategories, classes, type ClassCategory } from '@/data/content';
+import { engagementConfig, sortClasses } from '@/engagement/engagement.config';
 
 export function Classes() {
   const [filter, setFilter] = useState<'All' | ClassCategory>('All');
-  const shown = filter === 'All' ? classes : classes.filter((c) => c.category === filter);
+  const inCategory = filter === 'All' ? classes : classes.filter((c) => c.category === filter);
+  const shown = sortClasses(inCategory, engagementConfig.classesSort);
 
   return (
     <div>
@@ -37,31 +32,9 @@ export function Classes() {
       </Tabs>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {shown.map((c) => {
-          const Icon = categoryIcon[c.category];
-          const tone = toneClasses[c.tone];
-          return (
-            <button
-              key={c.id}
-              onClick={() => toast('Classes don’t play in this prototype')}
-              className="group overflow-hidden rounded-xl border bg-card text-left shadow-sm transition-shadow hover:shadow-md"
-            >
-              <div className={cn('relative flex h-36 items-center justify-center', tone.soft)}>
-                <Icon className={cn('size-12 opacity-80', tone.text)} strokeWidth={1.5} />
-                <Badge className="absolute top-3 left-3 bg-card text-foreground">{c.minutes} min</Badge>
-                <span className="absolute right-3 bottom-3 flex size-10 items-center justify-center rounded-full bg-foreground text-background opacity-0 transition-opacity group-hover:opacity-100">
-                  <Play className="size-4 fill-current" />
-                </span>
-              </div>
-              <div className="p-4">
-                <p className="font-medium">{c.title}</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {c.coach} · {c.level}
-                </p>
-              </div>
-            </button>
-          );
-        })}
+        {shown.map((c) => (
+          <ClassCard key={c.id} fitnessClass={c} />
+        ))}
       </div>
     </div>
   );

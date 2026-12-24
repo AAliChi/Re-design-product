@@ -1,5 +1,6 @@
 /*
  * Made-up product content: classes, recipes and coach messages.
+ * The coaches themselves are in src/coaching/coaching.config.ts.
  * This is here so ThriveWell feels like a real product people care about.
  */
 
@@ -26,21 +27,43 @@ export interface FitnessClass {
   level: 'Beginner' | 'Intermediate' | 'Advanced';
   coach: string;
   tone: Tone;
+  /** How many days ago the class was added. The catalog is sorted newest first. */
+  addedDaysAgo: number;
+  /** Some older videos have no captions (a support-ticket complaint). */
+  hasCaptions: boolean;
 }
 
 export const classCategories: ClassCategory[] = ['Strength', 'Yoga', 'HIIT', 'Mobility', 'Cardio'];
 
+/*
+ * The catalog, as the Engagement brief describes it: most classes run
+ * 45 minutes or longer, and the few short ones (under 20 minutes) are old,
+ * so they sit at the very bottom of a newest-first list.
+ */
 export const classes: FitnessClass[] = [
-  { id: 'c1', title: 'Full-Body Strength Builder', category: 'Strength', minutes: 35, level: 'Intermediate', coach: 'Jordan Ellis', tone: 'brand' },
-  { id: 'c2', title: 'Slow Flow for Busy Days', category: 'Yoga', minutes: 20, level: 'Beginner', coach: 'Amara Lee', tone: 'calm' },
-  { id: 'c3', title: '20-Minute Sweat Session', category: 'HIIT', minutes: 20, level: 'Advanced', coach: 'Theo Park', tone: 'energy' },
-  { id: 'c4', title: 'Desk Reset: Hips & Back', category: 'Mobility', minutes: 12, level: 'Beginner', coach: 'Amara Lee', tone: 'sky' },
-  { id: 'c5', title: 'Steady-State Cardio Ride', category: 'Cardio', minutes: 30, level: 'Intermediate', coach: 'Theo Park', tone: 'rose' },
-  { id: 'c6', title: 'Lower-Body Power', category: 'Strength', minutes: 40, level: 'Advanced', coach: 'Jordan Ellis', tone: 'brand' },
-  { id: 'c7', title: 'Post-Shift Wind Down', category: 'Yoga', minutes: 15, level: 'Beginner', coach: 'Amara Lee', tone: 'calm' },
-  { id: 'c8', title: 'Tabata Ladder', category: 'HIIT', minutes: 25, level: 'Intermediate', coach: 'Theo Park', tone: 'energy' },
-  { id: 'c9', title: 'Morning Mobility Routine', category: 'Mobility', minutes: 10, level: 'Beginner', coach: 'Jordan Ellis', tone: 'sky' },
+  { id: 'c1', title: 'Total Body Burn', category: 'Strength', minutes: 50, level: 'Intermediate', coach: 'Jordan Ellis', tone: 'brand', addedDaysAgo: 2, hasCaptions: true },
+  { id: 'c2', title: 'Power Vinyasa', category: 'Yoga', minutes: 60, level: 'Intermediate', coach: 'Amara Lee', tone: 'calm', addedDaysAgo: 4, hasCaptions: true },
+  { id: 'c3', title: 'HIIT & Core Blast', category: 'HIIT', minutes: 45, level: 'Advanced', coach: 'Theo Park', tone: 'energy', addedDaysAgo: 6, hasCaptions: false },
+  { id: 'c4', title: 'Endurance Ride: Hills', category: 'Cardio', minutes: 55, level: 'Intermediate', coach: 'Theo Park', tone: 'rose', addedDaysAgo: 9, hasCaptions: true },
+  { id: 'c5', title: 'Upper-Body Strength Lab', category: 'Strength', minutes: 50, level: 'Advanced', coach: 'Jordan Ellis', tone: 'brand', addedDaysAgo: 11, hasCaptions: true },
+  { id: 'c6', title: 'Deep Stretch & Release', category: 'Mobility', minutes: 45, level: 'Beginner', coach: 'Amara Lee', tone: 'sky', addedDaysAgo: 13, hasCaptions: true },
+  { id: 'c7', title: 'Full-Body Strength Builder', category: 'Strength', minutes: 45, level: 'Intermediate', coach: 'Jordan Ellis', tone: 'brand', addedDaysAgo: 16, hasCaptions: true },
+  { id: 'c8', title: 'Cardio Dance Party', category: 'Cardio', minutes: 50, level: 'Beginner', coach: 'Theo Park', tone: 'rose', addedDaysAgo: 20, hasCaptions: false },
+  { id: 'c9', title: 'Lower-Body Power', category: 'Strength', minutes: 55, level: 'Advanced', coach: 'Jordan Ellis', tone: 'brand', addedDaysAgo: 24, hasCaptions: true },
+  { id: 'c10', title: 'Tabata Ladder', category: 'HIIT', minutes: 45, level: 'Intermediate', coach: 'Theo Park', tone: 'energy', addedDaysAgo: 29, hasCaptions: true },
+  { id: 'c11', title: 'Restorative Yoga', category: 'Yoga', minutes: 60, level: 'Beginner', coach: 'Amara Lee', tone: 'calm', addedDaysAgo: 35, hasCaptions: false },
+  { id: 'c12', title: 'Steady-State Cardio Ride', category: 'Cardio', minutes: 45, level: 'Intermediate', coach: 'Theo Park', tone: 'rose', addedDaysAgo: 42, hasCaptions: true },
+  { id: 'c13', title: 'Mobility for Runners', category: 'Mobility', minutes: 30, level: 'Intermediate', coach: 'Jordan Ellis', tone: 'sky', addedDaysAgo: 50, hasCaptions: true },
+  { id: 'c14', title: 'Yoga Flow Foundations', category: 'Yoga', minutes: 45, level: 'Beginner', coach: 'Amara Lee', tone: 'calm', addedDaysAgo: 61, hasCaptions: true },
+  { id: 'c15', title: 'Slow Flow for Busy Days', category: 'Yoga', minutes: 25, level: 'Beginner', coach: 'Amara Lee', tone: 'calm', addedDaysAgo: 80, hasCaptions: false },
+  { id: 'c16', title: 'Post-Shift Wind Down', category: 'Yoga', minutes: 15, level: 'Beginner', coach: 'Amara Lee', tone: 'calm', addedDaysAgo: 120, hasCaptions: false },
+  { id: 'c17', title: 'Desk Reset: Hips & Back', category: 'Mobility', minutes: 12, level: 'Beginner', coach: 'Amara Lee', tone: 'sky', addedDaysAgo: 150, hasCaptions: false },
+  { id: 'c18', title: 'Morning Mobility Routine', category: 'Mobility', minutes: 10, level: 'Beginner', coach: 'Jordan Ellis', tone: 'sky', addedDaysAgo: 180, hasCaptions: false },
 ];
+
+export function findClass(id: string | undefined): FitnessClass | undefined {
+  return classes.find((c) => c.id === id);
+}
 
 // ---------------------------------------------------------------- Meals
 
@@ -135,12 +158,6 @@ export function mealsForDay(dayIndex: number): Recipe[] {
 }
 
 // ---------------------------------------------------------------- Coach
-
-export const coach = {
-  name: 'Jordan Ellis',
-  role: 'Strength & habits coach',
-  initials: 'JE',
-};
 
 export interface CoachMessage {
   id: string;

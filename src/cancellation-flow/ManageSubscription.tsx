@@ -5,7 +5,7 @@
  * "Pause Instead" offer as the first, most prominent option, with
  * "Cancel" presented as a small, low-contrast link at the very bottom.
  */
-import { CalendarClock, CirclePause, CreditCard, PlayCircle } from 'lucide-react';
+import { CalendarClock, CirclePause, CreditCard, MessageCircle, PlayCircle } from 'lucide-react';
 import { Link } from 'react-router';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -15,14 +15,15 @@ import { FlowHeader } from '@/components/FlowHeader';
 import { useAppState } from '@/state/AppState';
 import { formatDate, formatPrice } from '@/utils/format';
 import { flowConfig } from './flow.config';
+import { coachingConfig } from '@/coaching/coaching.config';
 import { useCancellationFlow } from './useCancellationFlow';
 
 export function ManageSubscription() {
-  const { persona, subscription, nextBillingDate, resumeSubscription } = useAppState();
+  const { member, subscription, nextBillingDate, resumeSubscription } = useAppState();
   const flow = useCancellationFlow();
-  const { plan } = persona;
+  const { plan } = member;
   const discount = subscription.discount;
-  const price = discount ? plan.monthlyPrice * (1 - discount.percent / 100) : plan.monthlyPrice;
+  const price = discount ? plan.price * (1 - discount.percent / 100) : plan.price;
 
   return (
     <div className="mx-auto max-w-xl">
@@ -40,15 +41,14 @@ export function ManageSubscription() {
           </div>
           <div className="flex items-baseline gap-1">
             <span className="font-display text-3xl font-semibold">{formatPrice(price)}</span>
-            <span className="text-sm text-muted-foreground">/month</span>
+            <span className="text-sm text-muted-foreground">/{plan.period}</span>
             {discount && (
-              <span className="ml-2 text-sm text-muted-foreground line-through">{formatPrice(plan.monthlyPrice)}</span>
+              <span className="ml-2 text-sm text-muted-foreground line-through">{formatPrice(plan.price)}</span>
             )}
           </div>
           {discount && (
             <p className="text-sm text-brand">{discount.percent}% off applied for your next {discount.months} months</p>
           )}
-          {plan.note && <p className="text-sm text-muted-foreground">{plan.note}</p>}
           <Separator />
           <div className="grid gap-3 text-sm">
             <Row icon={CalendarClock} label={statusLine(subscription.status)}>
@@ -58,6 +58,11 @@ export function ManageSubscription() {
                   ? formatDate(subscription.endsOn)
                   : formatDate(nextBillingDate)}
             </Row>
+            {member.hasCoaching && (
+              <Row icon={MessageCircle} label="Coaching add-on">
+                {formatPrice(coachingConfig.price)}/month
+              </Row>
+            )}
             <Row icon={CreditCard} label="Payment method">Visa •••• 4242</Row>
           </div>
         </CardContent>
@@ -71,7 +76,7 @@ export function ManageSubscription() {
           </span>
           <h2 className="mt-4 text-2xl font-semibold leading-tight">Need a break? Pause instead.</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Life gets busy. Pause for up to 3 months and keep your progress, your streak and your coach. We'll hold
+            Life gets busy. Pause for up to 3 months and keep your progress{member.hasCoaching ? ', your streak and your coach' : ' and your streak'}. We'll hold
             your spot.
           </p>
           <Button asChild size="lg" className="mt-5 h-12 w-full rounded-full text-base">
